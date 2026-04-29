@@ -174,30 +174,44 @@ class _BillCard extends StatelessWidget {
           '₹${bill.total.toStringAsFixed(2)}  •  ${bill.billDate}',
           style: const TextStyle(fontSize: 12),
         ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: bill.paid
-                    ? Colors.green.shade50
-                    : Colors.orange.shade50,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(
-                    color: bill.paid ? Colors.green : Colors.orange),
+        trailing: SizedBox(
+          width: 110,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                decoration: BoxDecoration(
+                  color: bill.paid
+                      ? Colors.green.shade50
+                      : Colors.orange.shade50,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                      color: bill.paid ? Colors.green : Colors.orange),
+                ),
+                child: Text(
+                  bill.paid ? 'Paid' : 'Due',
+                  style: TextStyle(
+                      color: bill.paid ? Colors.green : Colors.orange,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600),
+                ),
               ),
-              child: Text(
-                bill.paid ? 'Paid' : 'Pending',
-                style: TextStyle(
-                    color: bill.paid ? Colors.green : Colors.orange,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600),
+              IconButton(
+                icon: const Icon(Icons.print_outlined, size: 20, color: Colors.indigo),
+                tooltip: 'Print Bill',
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => BillDetailsPage(billId: bill.id, autoPrint: true)),
+                ),
               ),
-            ),
-            const SizedBox(width: 4),
-            const Icon(Icons.chevron_right, size: 18),
-          ],
+            ],
+          ),
         ),
         onTap: () => Navigator.push(
           context,

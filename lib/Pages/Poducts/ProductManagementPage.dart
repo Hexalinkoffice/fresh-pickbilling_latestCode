@@ -370,17 +370,17 @@ class _ProductCard extends StatelessWidget {
   void _confirmDelete(BuildContext context, ProductsProvider provider) {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (ctx) => AlertDialog(
         title: const Text('Delete Product'),
         content: Text('Delete "${product.name}"? This cannot be undone.'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => Navigator.pop(ctx),
               child: const Text('Cancel')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () async {
-              Navigator.pop(context);
+              Navigator.pop(ctx);
               final ok = await provider.deleteProduct(product.id);
               if (!ok && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(

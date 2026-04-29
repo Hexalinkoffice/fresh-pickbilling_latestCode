@@ -689,23 +689,31 @@ class _SummaryPanel extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          _paymentRow(Icons.money,         'Cash',          cashCtrl),
-          const SizedBox(height: 6),
-          _paymentRow(Icons.phone_android,  'UPI',           upiCtrl),
-          const SizedBox(height: 6),
-          _paymentRow(Icons.credit_card,    'Card',          cardCtrl),
-          const SizedBox(height: 6),
-          _paymentRow(Icons.account_balance,'Bank Transfer', bankCtrl),
-          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(child: _paymentRow(Icons.money,          'Cash',     cashCtrl)),
+              const SizedBox(width: 8),
+              Expanded(child: _paymentRow(Icons.phone_android,  'UPI',      upiCtrl)),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Expanded(child: _paymentRow(Icons.credit_card,    'Card',     cardCtrl)),
+              const SizedBox(width: 8),
+              Expanded(child: _paymentRow(Icons.account_balance,'Bank',     bankCtrl)),
+            ],
+          ),
+          const SizedBox(height: 8),
 
           // ── Balance row ───────────────────────────────────────────────────
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: isFullyPaid
                   ? Colors.green.shade50
                   : Colors.red.shade50,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(
                   color: isFullyPaid ? Colors.green : Colors.red),
             ),
@@ -713,14 +721,15 @@ class _SummaryPanel extends StatelessWidget {
               children: [
                 Icon(
                   isFullyPaid ? Icons.check_circle : Icons.warning_amber,
-                  size: 18,
+                  size: 15,
                   color: isFullyPaid ? Colors.green : Colors.red,
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 6),
                 Text(
                   isFullyPaid ? 'Fully Paid' : 'Balance Due',
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
+                      fontSize: 12,
                       color: isFullyPaid ? Colors.green : Colors.red),
                 ),
                 const Spacer(),
@@ -730,7 +739,7 @@ class _SummaryPanel extends StatelessWidget {
                       : '₹${balanceDue.toStringAsFixed(2)}',
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      fontSize: 15,
+                      fontSize: 13,
                       color: isFullyPaid ? Colors.green : Colors.red),
                 ),
               ],
@@ -774,32 +783,48 @@ class _SummaryPanel extends StatelessWidget {
 
   Widget _paymentRow(
       IconData icon, String label, TextEditingController ctrl) {
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: Colors.grey.shade600),
-        const SizedBox(width: 8),
-        SizedBox(
-          width: 100,
-          child: Text(label, style: const TextStyle(fontSize: 13)),
+        Row(
+          children: [
+            Icon(icon, size: 15, color: Colors.grey.shade600),
+            const SizedBox(width: 5),
+            Text(label,
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey.shade800)),
+          ],
         ),
-        Expanded(
-          child: TextField(
-            controller: ctrl,
-            keyboardType:
-                const TextInputType.numberWithOptions(decimal: true),
-            textAlign: TextAlign.right,
-            style: const TextStyle(fontSize: 13),
-            decoration: InputDecoration(
-              isDense: true,
-              prefixText: '₹',
-              border: const OutlineInputBorder(),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              filled: true,
-              fillColor: Colors.grey.shade50,
+        const SizedBox(height: 4),
+        TextField(
+          controller: ctrl,
+          keyboardType:
+              const TextInputType.numberWithOptions(decimal: true),
+          textAlign: TextAlign.right,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+          decoration: InputDecoration(
+            prefixText: '₹ ',
+            prefixStyle: const TextStyle(fontSize: 14, color: Colors.black87),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(6),
+              borderSide: const BorderSide(color: Color(0xFFAAAAAA)),
             ),
-            onChanged: (_) => onChanged(),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(6),
+              borderSide: const BorderSide(color: Color(0xFFCCCCCC)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(6),
+              borderSide: const BorderSide(color: Colors.indigo, width: 1.5),
+            ),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            filled: true,
+            fillColor: Colors.white,
           ),
+          onChanged: (_) => onChanged(),
         ),
       ],
     );
